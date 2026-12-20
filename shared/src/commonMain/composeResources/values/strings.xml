@@ -1542,7 +1542,7 @@
     <!-- Translators: Heading for sensitive in the Backup & Restore. -->
     <string name="backup_sensitive_title">Sensitive backup</string>
     <!-- Translators: Dialog or notice body text for sensitive in the Backup & Restore. -->
-    <string name="backup_sensitive_message">Backups contain your API keys, account credentials, authentication cookies, session tokens, and other sensitive information. Anyone with this file can access your accounts. Store it securely. Never share it.</string>
+    <string name="backup_sensitive_message">Backups contain your library and listening data, but do not include account credentials, authentication cookies, or session tokens. Store the file securely and never share it.</string>
     <!-- Translators: Progress or status message for in progress in the Backup & Restore. -->
     <string name="restore_in_progress">Restoring your backup…\nMetrolist will restart automatically.</string>
     <!-- Translators: Section heading for scrobbling account and behavior settings. -->
@@ -4215,7 +4215,7 @@
     <!-- Translators: Imperative action label for create backup in the Backup & Restore. -->
     <string name="create_backup">Create backup</string>
     <!-- Translators: Supporting text beneath the create backup option in the Backup & Restore. -->
-    <string name="create_backup_desc">Export all settings, accounts, credentials, and library data</string>
+    <string name="create_backup_desc">Export your settings and library data. Account credentials are not included.</string>
     <!-- Translators: Imperative action label for backup in the Backup & Restore. -->
     <string name="restore_backup">Restore backup</string>
     <!-- Translators: Supporting text beneath the backup option in the Backup & Restore. -->

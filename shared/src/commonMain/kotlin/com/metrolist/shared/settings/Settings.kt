@@ -1255,7 +1255,7 @@ class Settings(
         validatePortableSettings(backup)
         val normalized =
             backup.copy(entries = backup.entries.map { it.copy(value = normalizeLegacyStringSetting(it.key, it.value)) })
-        importSettings(normalized, backupExcludedKeys, backupCredentialKeys + ArtistNameAliasesJsonKey)
+        importSettings(normalized, backupExcludedKeys, setOf(ArtistNameAliasesJsonKey))
     }
 
     fun restoreBackupSettingsSnapshot(snapshot: PortableSettings) {
@@ -1502,16 +1502,6 @@ class Settings(
         darkTheme && (themeMode == ThemeMode.PURE_BLACK || (themeMode == ThemeMode.AUTO && autoPureBlack))
 
     companion object {
-        private val backupCredentialKeys =
-            secureSettingsKeys -
-                setOf(
-                    "listenTogetherPairedRoomCode",
-                    "deviceConnectPairedDevices",
-                    RemoteApiClientsKey,
-                    "spotifySession",
-                    LyricsOpenRouterOAuthSessionKey,
-                    DiscordPendingAuthSessionKey,
-                )
         private val nonPortableKeys =
             secureSettingsKeys +
                 setOf(
@@ -1565,7 +1555,7 @@ class Settings(
                     AutoBackupFrequencyKey,
                     AutoBackupLastSuccessEpochKey,
                 )
-        private val backupExcludedKeys = nonPortableKeys - backupCredentialKeys
+        private val backupExcludedKeys = nonPortableKeys
         private const val PORTABLE_SETTINGS_VERSION = 1
         const val DEFAULT_LISTEN_TOGETHER_SERVER_URL = "wss://metroserverx.meowery.eu/ws"
         const val DEFAULT_FARADAY_PLAYER_CONFIG_URL =

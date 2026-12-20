@@ -96,6 +96,36 @@ class LegacySettingsMigrationTest {
     }
 
     @Test
+    fun portableBackupsExcludeCredentialsAndIgnoreThemWhenRestored() {
+        val source =
+            Settings(MapSettings()).apply {
+                innerTubeCookie = "SAPISID=source-cookie"
+                lyricsAiApiKey = "source-api-key"
+            }
+        val backup = source.exportBackupSettings()
+        assertFalse(backup.entries.any { it.key == "innerTubeCookie" || it.key == "lyricsAiApiKey" })
+
+        val destination =
+            Settings(MapSettings()).apply {
+                innerTubeCookie = "SAPISID=destination-cookie"
+                lyricsAiApiKey = "destination-api-key"
+            }
+        destination.importBackupSettings(
+            backup.copy(
+                entries =
+                    backup.entries +
+                        listOf(
+                            PortableSetting("innerTubeCookie", SettingType.STRING, "SAPISID=archive-cookie"),
+                            PortableSetting("lyricsAiApiKey", SettingType.STRING, "archive-api-key"),
+                        ),
+            ),
+        )
+
+        assertEquals("SAPISID=destination-cookie", destination.innerTubeCookie)
+        assertEquals("destination-api-key", destination.lyricsAiApiKey)
+    }
+
+    @Test
     fun restoringOlderBackupsLeavesPlaylistDownloadsOnTheirOriginalDevice() {
         val settings = Settings(MapSettings())
         val source = """["PLsource"]"""
